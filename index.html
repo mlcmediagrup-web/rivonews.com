@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News+ App</title>
+
+<body>
+
+</body>
+
+<body>
+    <style>
+        /* 1. Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+            /* Warna background abu muda */
+            padding-bottom: 80px;
+            /* Supaya konten terbawah tidak ketutup menu bawah */
+        }
+
+        /* 2. Header Atas (Sticky) */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: white;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            /* Logo di Tengah */
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #333;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        /* 3. Container Berita */
+        .news-container {
+            padding: 15px;
+            max-width: 600px;
+            /* Batas lebar agar rapi di layar besar */
+            margin: 0 auto;
+        }
+
+        /* 4. Style Kartu Berita (Card) */
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            /* Sudut melengkung */
+            overflow: hidden;
+            margin-bottom: 20px;
+            /* Jarak antar berita */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            /* Bayangan halus */
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            /* Agar gambar tidak gepeng */
+            display: block;
+        }
+
+        .news-content {
+            padding: 15px;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .news-meta {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 5. Menu Bawah (Bottom Navbar) */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #e74c3c;
+            /* Warna menu aktif */
+            font-weight: bold;
+        }
+
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* --- Style Slider --- */
+        .slider-container {
+            position: relative;
+            max-width: 800px;
+            /* Lebar maksimal slider */
+            margin: 20px auto;
+            /* Posisi tengah */
+            overflow: hidden;
+            /* Sembunyikan gambar yang meluber */
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            /* Efek geser halus */
+            width: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            /* Setiap slide memenuhi lebar container */
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 300px;
+            /* Tinggi gambar slider */
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Teks Judul di atas Gambar */
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            /* Gradasi hitam */
+            color: white;
+            padding: 20px;
+            padding-top: 40px;
+        }
+
+        .slide-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .slide-desc {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Navigasi Titik (Dots) */
+        .dots-container {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: #e74c3c;
+            /* Warna titik aktif */
+            transform: scale(1.2);
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <nav class="navbar">
+            <div class="logo">News<span>+</span></div>
+        </nav>
+
+        <div class="news-container">
+            <div class="slider-container">
+
+                <div class="slider-wrapper" id="sliderWrapper">
+
+                    <div class="slide">
+                        <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita-menteri-bahlil-penuhi-janji-35-genset-bantu-pulihkan-listrik-palembayan-fojc13t.png"
+                            alt="Berita 1">
+                        <div class="slide-caption">
+                            <h2 class="slide-title">Menteri Bahlil Penuhi Janji, 35 Genset Bantu Pulihkan Listrik
+                                Palembayan</h2>
+                            <p class="slide-desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita-tiga-spbu-beroperasi-di-aceh-tamiang-penyaluran-bbm-dan-lpg-pascabencana-berangsur-pulih-pmknxp0.jpeg"
+                            alt="Berita 2">
+                        <div class="slide-caption">
+                            <h2 class="slide-title">Tiga SPBU Beroperasi di Aceh Tamiang, Penyaluran BBM dan LPG</h2>
+                            <p class="slide-desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita-respons-cepat-menteri-bahlil-listrik-sumatera-barat-pulih-100-persen-elg1imy.jpg"
+                            alt="Berita 3">
+                        <div class="slide-caption">
+                            <h2 class="slide-title">Respons Cepat Menteri Bahlil, Listrik Sumatra Barat Pulih 100 Persen</h2>
+                            <p class="slide-desc"></p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="dots-container" id="dotsContainer">
+                    <div class="dot active" onclick="goToSlide(0)"></div>
+                    <div class="dot" onclick="goToSlide(1)"></div>
+                    <div class="dot" onclick="goToSlide(2)"></div>
+                </div>
+
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.bawaslu.go.id/sites/default/files/md-slider-image/174.png" class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Jaga Ritme Kerja, Bawaslu Mantapkan Program "Bawaslu Membelajarkan"</h2>
+                    <p class="news-meta">Politik •</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita--menteri-bahlil-tak-pandang-bulu-tertibkan-tambang-yang-rusak-lingkungan-1gtbr5a.jpeg"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Menteri Bahlil Tak Pandang Bulu Tertibkan Tambang yang Rusak Lingkungan</h2>
+                    <p class="news-meta">Ekonomi </p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita-laporkan-kondisi-listrik-ke-presiden-menteri-bahli-minggu-malam-93-listrik-nyala-di-aceh-6nrcghf.jpg"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Laporkan Kondisi Listrik ke Presiden, 93% Listrik Nyala di Aceh</h2>
+                    <p class="news-meta">Nasional •</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <img src="https://www.esdm.go.id/assets/imagecache/bodyView/arsip-berita-respons-cepat-menteri-bahlil-listrik-sumatera-barat-pulih-100-persen-elg1imy.jpg"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Respons Cepat Menteri Bahlil, Listrik Sumatra Barat Pulih 100 Persenh</h2>
+                    <p class="news-meta">Nasional, politik •</p>
+                </div>
+            </div>
+                        <div class="news-card">
+                <img src="https://statik.tempo.co/data/2025/02/01/id_1373935/1373935_720.jpg" class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Berita Politik Sepekan: Pelantikan Kepala Daerah Diundur hingga Pramono Larang ASN Jakarta Poligami</h2>
+                    <p class="news-meta">Nasional,politik •</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://akcdn.detik.net.id/visual/2025/02/12/pdi-perjuangan-berikan-pembekalan-kepala-daerah-terpilih_169.jpeg?w=450&q=90"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Usul Kepala Daerah Dipilih DPRD Menguat, PDIP Buka Suara</h2>
+                    <p class="news-meta">Nasional</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://akcdn.detik.net.id/visual/2025/12/03/gedung-pbnu-1764760553487_169.jpeg?w=650&q=90"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Rais Syuriyah Sebut Silaturahmi Mustasyar PBNU Tak Bisa Batalkan Pleno</h2>
+                    <p class="news-meta">Nasional</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://akcdn.detik.net.id/visual/2025/08/22/lisa-mariana-memenuhi-panggilan-pemeriksaan-komisi-pemberantasan-korupsi-kpk-1755840383850_169.jpeg?w=650&q=90"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Pria Pemeran Video Porno dengan Lisa Mariana Ikut Jadi Tersangka</h2>
+                    <p class="news-meta">Nasional</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://statik.tempo.co/data/2025/12/07/id_1446010/1446010_720.jpg"
+                    class="news-image">
+                <div class="news-content">
+                    <h2 class="news-title">Prabowo Pimpin Rapat Koordinasi Setelah Tinjau Lokasi Banjir Sumatera</h2>
+                    <p class="news-meta">Nasional</p>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active">News Aplication</div>
+        </div>
+
+        <script>
+            const wrapper = document.getElementById('sliderWrapper');
+            const dots = document.querySelectorAll('.dot');
+            let currentIndex = 0;
+            const totalSlides = 3;
+            const slideIntervalTime = 30000; // 30.000 ms = 30 Detik
+
+            // Fungsi untuk geser slide
+            function updateSlide() {
+                // Geser wrapper ke kiri sesuai index
+                wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+                // Update warna titik indikator
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[currentIndex].classList.add('active');
+            }
+
+            // Fungsi untuk lanjut ke slide berikutnya
+            function nextSlide() {
+                currentIndex++;
+                if (currentIndex >= totalSlides) {
+                    currentIndex = 0; // Kembali ke awal jika sudah slide terakhir
+                }
+                updateSlide();
+            }
+
+            // Fungsi manual jika titik diklik
+            function goToSlide(index) {
+                currentIndex = index;
+                updateSlide();
+                resetTimer(); // Reset timer agar tidak bentrok
+            }
+
+            // Jalankan otomatis setiap 30 detik
+            let slideInterval = setInterval(nextSlide, slideIntervalTime);
+
+            // Reset timer jika user klik manual (opsional, agar UX lebih enak)
+            function resetTimer() {
+                clearInterval(slideInterval);
+                slideInterval = setInterval(nextSlide, slideIntervalTime);
+            }
+        </script>
+    </body>
+
+</html>
