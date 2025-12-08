@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>News+ Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c90000; /* Merah Berita */
+            --dark: #1a1a1a;
+            --gray: #f3f4f6;
+            --text: #333;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #111;
+            /* Background gambar koran/kota malam */
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- CONTAINER (Rasio HP) --- */
+        .mobile-container {
+            width: 100%;
+            max-width: 400px; /* Batas lebar seperti HP */
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            /* Animasi Muncul */
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Header dengan Logo */
+        .header {
+            padding: 30px 25px 20px 25px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+        .logo span { color: var(--primary); }
+        
+        .subtitle { font-size: 0.9rem; color: #666; }
+
+        /* --- TABS (Switch Login/Register) --- */
+        .tabs {
+            display: flex;
+            padding: 0 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            border-bottom: 2px solid #eee;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- FORMS --- */
+        .form-wrapper {
+            padding: 0 25px 40px 25px;
+        }
+
+        .input-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        /* Tombol Utama */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(201, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Footer Text */
+        .footer-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        /* Logic Hide/Show */
+        .form-content { display: none; animation: fadeIn 0.4s; }
+        .form-content.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- RESPONSIVE FULL MOBILE --- */
+        @media (max-width: 480px) {
+            body { padding: 0; align-items: flex-end; }
+            .mobile-container {
+                max-width: 100%;
+                height: 90vh; /* Panel naik dari bawah */
+                border-radius: 25px 25px 0 0;
+            }
+            .header { padding-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="header">
+            <h1 class="logo">Rivo<span>News</span>.com</h1>
+            <p class="subtitle">Portal berita terpercaya no.1</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('login')">Masuk</button>
+            <button class="tab-btn" onclick="switchTab('register')">Daftar</button>
+        </div>
+
+        <div class="form-wrapper">
+            
+            <div id="login" class="form-content active">
+                <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+                    <div class="input-box">
+                        <label>Email</label>
+                        <input type="email" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="input-box">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" href="index.html" class="btn-submit">MASUK SEKARANG</button>
+                    
+                    <p class="footer-text">Lupa kata sandi? <a href="forgotpw.html" style="color:var(--primary)">Reset disini</a></p>
+                </form>
+            </div>
+
+            <div id="register" class="form-content">
+                <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+                    <div class="input-box">
+                        <label>Nama Lengkap</label>
+                        <input type="text" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="input-box">
+                        <label>Email</label>
+                        <input type="email" placeholder="contoh@email.com" required>
+                    </div>
+                    <div class="input-box">
+                        <label>Buat Password</label>
+                        <input type="password" placeholder="Minimal 8 karakter" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">BUAT AKUN</button>
+                    
+                    <p class="footer-text">Dengan mendaftar, Anda menyetujui <br>Syarat & Ketentuan DailyNews.</p>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hapus kelas active dari semua tombol dan form
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.form-content').forEach(form => form.classList.remove('active'));
+
+            // Tambahkan kelas active ke tombol yang diklik
+            event.target.classList.add('active');
+
+            // Tampilkan form yang sesuai
+            document.getElementById(tabName).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
